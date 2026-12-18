@@ -1,0 +1,575 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RANA AI — Answer calls. Follow up with leads.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F7F8F6',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F0F1EF',
+        'headlines': '#0A0E13',
+        'on-surface': '#0A0E13',
+        'body': '#3C4550',
+        'on-surface-variant': '#3C4550',
+        'metadata': '#5B6573',
+        'outline': '#5B6573',
+        'divider': '#E3E6E3',
+        'outline-variant': '#E3E6E3',
+        'primary': '#0A6E66',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#00504A',
+        'primary-tint': '#E8F3F0',
+        'waveform-rana': '#12B5A4',
+        'waveform-caller': '#7A8490',
+        'outcome-accent': '#B54708',
+        'outcome-tint': '#FFEDE7',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'gutter-mobile': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        '4xl': '96px',
+        'container-max': '1280px',
+      },
+      fontFamily: {
+        'display': ['"Geist"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+        'malayalam': ['"Noto Sans Malayalam"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.7px', fontWeight: '500' }],
+        'malayalam-lg': ['20px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'malayalam-md': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Noto+Sans+Malayalam:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-canvas text-headlines font-body antialiased min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Shared Navigation (Mobile 390px) -->
+  <header class="border-b border-divider bg-canvas">
+    <div class="px-gutter-mobile h-16 flex items-center justify-between gap-md">
+      <a href="#top" class="font-headline text-headline-sm text-headlines tracking-tight">
+        <span data-design-text-token="headline-sm">RANA AI</span>
+      </a>
+
+      <div class="flex items-center gap-md">
+        <a href="#sign-in" class="font-label text-label-md text-metadata hover:text-headlines">
+          <span data-design-text-token="label-md">Sign in</span>
+        </a>
+        <!-- COMPONENT: button-icon -->
+        <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-10 h-10 bg-surface text-headlines border border-divider rounded cursor-pointer">
+          <span class="material-symbols-outlined text-headlines" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav-drawer" hidden aria-label="Mobile" class="px-gutter-mobile py-md border-t border-divider bg-surface flex flex-col gap-md">
+      <a href="#how-it-works" class="font-label text-label-lg text-body hover:text-headlines">How it works</a>
+      <a href="#industries" class="font-label text-label-lg text-body hover:text-headlines">Industries</a>
+      <a href="#pricing" class="font-label text-label-lg text-body hover:text-headlines">Pricing</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Mobile Stack: 1. Hero -> 2. CTA -> 3. Waveform -> 4. Turns -> 5. Handoff -->
+    <section class="px-gutter-mobile pt-xl pb-2xl flex flex-col gap-xl">
+
+      <!-- 1. Hero Copy -->
+      <div class="flex flex-col gap-md">
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata uppercase tracking-wider">
+          AI VOICE AGENTS FOR INDIAN BUSINESSES
+        </p>
+
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-headlines text-balance">
+          Answer calls. Follow up with leads.
+        </h1>
+
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-body text-pretty">
+          RANA handles incoming calls and follows up with enquiries in English and 10 Indian languages. Your team gets a summary and knows who to contact next.
+        </p>
+      </div>
+
+      <!-- 2. CTAs -->
+      <div class="flex flex-col items-start gap-md">
+        <!-- COMPONENT: button-primary -->
+        <a href="#transcript-ribbon" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover rounded px-lg py-md transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Preview a sample call</span>
+        </a>
+
+        <!-- COMPONENT: button-with-icon -->
+        <a href="#book-demo" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-sm text-primary hover:text-primary-hover rounded py-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Book a demo</span>
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <!-- 3. Transcript Ribbon: Waveform -> 4. Turns -> 5. Handoff -->
+      <div id="transcript-ribbon" class="bg-surface border border-divider rounded-md p-md flex flex-col gap-lg">
+
+        <!-- Scenario Label & Quiet Mode Switcher -->
+        <div class="flex flex-col gap-sm pb-md border-b border-divider">
+          <div class="flex flex-wrap items-center gap-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata uppercase">Illustrative scenario</span>
+            <span class="text-divider" aria-hidden="true">·</span>
+            <span id="mobile-scenario-tag" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-headlines">Inbound · Clinic · Malayalam</span>
+          </div>
+
+          <div role="tablist" aria-label="Sample call scenarios" class="grid grid-cols-2 bg-canvas border border-divider rounded p-xs gap-xs">
+            <button type="button" role="tab" aria-selected="true" data-mobile-scenario-btn="inbound" class="px-sm py-xs rounded-sm font-label text-label-md bg-surface text-headlines border border-divider cursor-pointer">
+              <span data-design-text-token="label-md">Inbound · Clinic</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-mobile-scenario-btn="outbound" class="px-sm py-xs rounded-sm font-label text-label-md text-metadata cursor-pointer">
+              <span data-design-text-token="label-md">Outbound · Edu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Waveform (No play/live indicators, no horizontal scroll) -->
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-xs">
+              <span class="inline-block w-2 h-2 rounded-full bg-waveform-caller" aria-hidden="true"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata uppercase">Caller</span>
+            </div>
+            <div class="flex items-center gap-xs">
+              <span class="inline-block w-2 h-2 rounded-full bg-waveform-rana" aria-hidden="true"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary uppercase">RANA</span>
+            </div>
+          </div>
+
+          <div class="w-full py-xs border-y border-divider bg-canvas rounded-sm px-sm">
+            <svg viewBox="0 0 310 44" class="w-full h-11 block" role="img" aria-label="Call audio waveform showing caller turn followed by RANA response">
+              <rect x="2" y="16" width="3" height="12" rx="1.5" fill="#7A8490"></rect>
+              <rect x="9" y="10" width="3" height="24" rx="1.5" fill="#7A8490"></rect>
+              <rect x="16" y="6" width="3" height="32" rx="1.5" fill="#7A8490"></rect>
+              <rect x="23" y="14" width="3" height="16" rx="1.5" fill="#7A8490"></rect>
+              <rect x="30" y="4" width="3" height="36" rx="1.5" fill="#7A8490"></rect>
+              <rect x="37" y="12" width="3" height="20" rx="1.5" fill="#7A8490"></rect>
+              <rect x="44" y="16" width="3" height="12" rx="1.5" fill="#7A8490"></rect>
+              <rect x="51" y="8" width="3" height="28" rx="1.5" fill="#7A8490"></rect>
+              <rect x="58" y="4" width="3" height="36" rx="1.5" fill="#7A8490"></rect>
+              <rect x="65" y="12" width="3" height="20" rx="1.5" fill="#7A8490"></rect>
+              <rect x="72" y="16" width="3" height="12" rx="1.5" fill="#7A8490"></rect>
+              <rect x="79" y="10" width="3" height="24" rx="1.5" fill="#7A8490"></rect>
+              <rect x="86" y="6" width="3" height="32" rx="1.5" fill="#7A8490"></rect>
+              <rect x="93" y="14" width="3" height="16" rx="1.5" fill="#7A8490"></rect>
+              <rect x="100" y="18" width="3" height="8" rx="1.5" fill="#7A8490"></rect>
+              <rect x="107" y="10" width="3" height="24" rx="1.5" fill="#7A8490"></rect>
+              <rect x="114" y="6" width="3" height="32" rx="1.5" fill="#7A8490"></rect>
+              <rect x="121" y="14" width="3" height="16" rx="1.5" fill="#7A8490"></rect>
+              <line x1="130" y1="22" x2="150" y2="22" stroke="#E3E6E3" stroke-width="1.5" stroke-dasharray="3 3"></line>
+              <rect x="156" y="16" width="3" height="12" rx="1.5" fill="#12B5A4"></rect>
+              <rect x="163" y="10" width="3" height="24" rx="1.5" fill="#12B5A4"></rect>
+              <rect x="170" y="6" width="3" height="32" rx="1.5" fill="#12B5A4"></rect>
+              <rect x="177" y="12" width="3" height="20" rx="1.5" fill="#12B5A4"></rect>
+              <rect x="184" y="4" width="3" height="36" rx="1.5" fill="#12B5A4"></rect>
+              <rect x="191" y="8" width="3" height="28" rx="1.5" fill="#12B5A4"></rect>
+              <rect x="198" y="14" width="3" height="16" rx="1.5" fill="#12B5A4"></rect>
+              <rect x="205" y="6" width="3" height="32" rx="1.5" fill="#12B5A4"></rect>
+              <rect x="212" y="12" width="3" height="20" rx="1.5" fill="#12B5A4"></rect>
+              <rect x="219" y="16" width="3" height="12" rx="1.5" fill="#12B5A4"></rect>
+              <rect x="226" y="10" width="3" height="24" rx="1.5" fill="#12B5A4"></rect>
+              <rect x="233" y="4" width="3" height="36" rx="1.5" fill="#12B5A4"></rect>
+              <rect x="240" y="12" width="3" height="20" rx="1.5" fill="#12B5A4"></rect>
+              <rect x="247" y="8" width="3" height="28" rx="1.5" fill="#12B5A4"></rect>
+              <rect x="254" y="14" width="3" height="16" rx="1.5" fill="#12B5A4"></rect>
+              <rect x="261" y="10" width="3" height="24" rx="1.5" fill="#12B5A4"></rect>
+              <rect x="268" y="16" width="3" height="12" rx="1.5" fill="#12B5A4"></rect>
+              <rect x="275" y="12" width="3" height="20" rx="1.5" fill="#12B5A4"></rect>
+              <rect x="282" y="18" width="3" height="8" rx="1.5" fill="#12B5A4"></rect>
+              <line x1="289" y1="22" x2="308" y2="22" stroke="#12B5A4" stroke-width="1.5"></line>
+              <circle cx="306" cy="22" r="2.5" fill="#12B5A4"></circle>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 4. Turns & 5. Handoff (Inbound Default) -->
+        <div data-mobile-scenario-panel="inbound" class="flex flex-col gap-md">
+          <div class="flex flex-col gap-xs pb-md border-b border-divider">
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata uppercase">Caller</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata tabular-nums">00:02</span>
+            </div>
+            <p data-design-text-token="malayalam-md" class="font-malayalam text-malayalam-md text-headlines">
+              നാളെ ഡോക്ടറെ കാണാൻ സമയം കിട്ടുമോ?
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-body">
+              “Can I see the doctor tomorrow?”
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary uppercase">RANA</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata tabular-nums">00:06</span>
+            </div>
+            <p data-design-text-token="malayalam-md" class="font-malayalam text-malayalam-md text-headlines">
+              നിങ്ങളുടെ പേര് പറയാമോ? ക്ലിനിക്കിൽ അറിയിക്കാം.
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-body">
+              “May I take your name? I’ll let the clinic know.”
+            </p>
+          </div>
+
+          <!-- Thin Teal Connector + Full Uncut Handoff Card -->
+          <div class="flex flex-col">
+            <div class="pl-lg">
+              <div class="w-px h-5 bg-waveform-rana" aria-hidden="true"></div>
+            </div>
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-divider rounded-md p-md">
+              <header class="mb-sm pb-sm border-b border-divider flex items-center justify-between gap-sm">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-headlines">Appointment request</h3>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outcome-accent uppercase">Handoff</span>
+              </header>
+              <dl class="flex flex-col gap-sm">
+                <div class="flex flex-col">
+                  <dt data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata">Need</dt>
+                  <dd data-design-text-token="body-sm" class="font-body text-body-sm text-headlines">Appointment tomorrow</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata">Next step</dt>
+                  <dd data-design-text-token="body-sm" class="font-body text-body-sm text-outcome-accent">Clinic to confirm</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata">Sent to</dt>
+                  <dd data-design-text-token="body-sm" class="font-body text-body-sm text-headlines">Clinic team</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </div>
+
+        <!-- 4. Turns & 5. Handoff (Outbound Education) -->
+        <div data-mobile-scenario-panel="outbound" hidden class="flex flex-col gap-md">
+          <div class="flex flex-col gap-xs pb-md border-b border-divider">
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary uppercase">RANA</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata tabular-nums">00:03</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-headlines">
+              “Hello, this is RANA calling regarding your B.Tech admissions enquiry. Would you like a callback from an academic counsellor?”
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata uppercase">Caller</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata tabular-nums">00:09</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-headlines">
+              “Yes, please ask a counsellor to call me back tomorrow after 4 PM.”
+            </p>
+          </div>
+
+          <div class="flex flex-col">
+            <div class="pl-lg">
+              <div class="w-px h-5 bg-waveform-rana" aria-hidden="true"></div>
+            </div>
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-divider rounded-md p-md">
+              <header class="mb-sm pb-sm border-b border-divider flex items-center justify-between gap-sm">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-headlines">Counsellor callback</h3>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outcome-accent uppercase">Handoff</span>
+              </header>
+              <dl class="flex flex-col gap-sm">
+                <div class="flex flex-col">
+                  <dt data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata">Need</dt>
+                  <dd data-design-text-token="body-sm" class="font-body text-body-sm text-headlines">B.Tech admissions callback</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata">Next step</dt>
+                  <dd data-design-text-token="body-sm" class="font-body text-body-sm text-outcome-accent">Counsellor to call after 4 PM</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata">Sent to</dt>
+                  <dd data-design-text-token="body-sm" class="font-body text-body-sm text-headlines">Admissions team</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- (1) Typographic Customer Proof Strip -->
+    <section class="border-y border-divider bg-surface px-gutter-mobile py-xl flex flex-col gap-md">
+      <p data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-headlines tabular-nums">
+        4,509 calls answered for AN Farms in 45 days
+      </p>
+      <div class="flex flex-col gap-sm">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata">As reported by RANA AI</span>
+        <a href="https://ranaai.in/case-studies/an-farms" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-xs font-label text-label-lg text-primary hover:text-primary-hover">
+          <span data-design-text-token="label-lg">Read the AN Farms case study</span>
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">arrow_outward</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- (2) Three Connected Text Steps -->
+    <section id="how-it-works" class="px-gutter-mobile py-2xl border-b border-divider flex flex-col gap-xl">
+      <div>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata uppercase tracking-wider mb-xs">How it works</p>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-headlines">From ring to clear next step</h2>
+      </div>
+
+      <div class="flex flex-col gap-lg">
+        <div class="pb-lg border-b border-divider">
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary uppercase mb-xs">Step 1</p>
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-headlines mb-xs">Answer or call out</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-body">
+            RANA picks up incoming calls immediately or places outbound follow-ups to enquiries in the caller’s language.
+          </p>
+        </div>
+
+        <div class="pb-lg border-b border-divider">
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary uppercase mb-xs">Step 2</p>
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-headlines mb-xs">Capture the outcome</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-body">
+            Every conversation is distilled into a structured need, preferred timing, and clear next action.
+          </p>
+        </div>
+
+        <div>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary uppercase mb-xs">Step 3</p>
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-headlines mb-xs">Send it to the team</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-body text-balance">
+            The summary lands directly with your team so staff know exactly who to confirm or call back next.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- (3) Two Industry Preview Rows -->
+    <section id="industries" class="px-gutter-mobile py-2xl border-b border-divider flex flex-col gap-lg">
+      <div>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata uppercase tracking-wider mb-xs">Industries</p>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-headlines">Built for high-volume Indian teams</h2>
+      </div>
+
+      <div class="border-t border-divider">
+        <div class="py-lg border-b border-divider flex flex-col gap-xs">
+          <div class="flex items-baseline justify-between gap-sm">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-headlines">Clinics &amp; Diagnostics</h3>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata">Inbound</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-body">
+            Answers patient calls in regional languages, captures appointment requests, and routes confirmations to reception.
+          </p>
+        </div>
+
+        <div class="py-lg border-b border-divider flex flex-col gap-xs">
+          <div class="flex items-baseline justify-between gap-sm">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-headlines">Education &amp; Admissions</h3>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata">Outbound</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-body">
+            Calls prospective students within minutes of an enquiry and schedules counsellor callbacks at their preferred time.
+          </p>
+        </div>
+      </div>
+
+      <a href="#industries-all" class="inline-flex items-center gap-xs font-label text-label-lg text-primary hover:text-primary-hover">
+        <span data-design-text-token="label-lg">Explore industries</span>
+        <span class="material-symbols-outlined text-primary" aria-hidden="true">arrow_forward</span>
+      </a>
+    </section>
+
+    <!-- (4) Single Pricing / Trial Section -->
+    <section id="pricing" class="px-gutter-mobile py-2xl border-b border-divider flex flex-col gap-lg">
+      <div>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata uppercase tracking-wider mb-xs">Pricing &amp; Trial</p>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-headlines">Simple usage pricing</h2>
+      </div>
+
+      <div class="flex flex-col gap-md">
+        <div class="bg-surface border border-divider rounded-md p-lg flex flex-col gap-sm">
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata uppercase">Pay-as-you-go</p>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-headlines tabular-nums">From ₹3 per connected minute</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-body">
+            Billed only for connected conversation time, including transcripts and team handoff summaries.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-divider rounded-md p-lg flex flex-col gap-sm">
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary uppercase">Pilot</p>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-headlines tabular-nums">₹2,500 one-time trial on your own calls</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-body">
+            Configure one inbound or outbound workflow on your real calls to verify language accuracy and handoffs.
+          </p>
+          <a href="#start-trial" class="inline-flex items-center gap-xs font-label text-label-lg text-primary hover:text-primary-hover pt-sm border-t border-divider mt-xs">
+            <span data-design-text-token="label-lg">Start ₹2,500 trial</span>
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- (5) Short FAQ & Closing Book a Demo CTA -->
+    <section class="px-gutter-mobile py-2xl flex flex-col gap-xl">
+      <div>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata uppercase tracking-wider mb-xs">FAQ</p>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-headlines">Common questions</h2>
+      </div>
+
+      <!-- COMPONENT: accordion-group -->
+      <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="border-t border-divider">
+        <details class="group border-b border-divider py-md" open>
+          <summary class="flex items-center justify-between gap-sm cursor-pointer list-none text-headlines">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">Which Indian languages does RANA support?</span>
+            <span class="material-symbols-outlined text-metadata group-open:rotate-180 transition-transform duration-panel-switch" aria-hidden="true">expand_more</span>
+          </summary>
+          <div class="pt-sm">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-body">
+              RANA speaks English and 10 Indian languages including Malayalam, Hindi, Tamil, Telugu, Kannada, Marathi, Gujarati, Bengali, Punjabi, and Odia.
+            </p>
+          </div>
+        </details>
+
+        <details class="group border-b border-divider py-md">
+          <summary class="flex items-center justify-between gap-sm cursor-pointer list-none text-headlines">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">How does my team receive call summaries?</span>
+            <span class="material-symbols-outlined text-metadata group-open:rotate-180 transition-transform duration-panel-switch" aria-hidden="true">expand_more</span>
+          </summary>
+          <div class="pt-sm">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-body">
+              As soon as a call ends, RANA sends a structured handoff card with the caller’s need, next step, and transcript to WhatsApp, your CRM, or email.
+            </p>
+          </div>
+        </details>
+
+        <details class="group border-b border-divider py-md">
+          <summary class="flex items-center justify-between gap-sm cursor-pointer list-none text-headlines">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">Does RANA replace our team?</span>
+            <span class="material-symbols-outlined text-metadata group-open:rotate-180 transition-transform duration-panel-switch" aria-hidden="true">expand_more</span>
+          </summary>
+          <div class="pt-sm">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-body">
+              No. RANA handles missed calls and enquiry follow-ups so your staff focus on confirming appointments and closing qualified leads.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <!-- Closing Book a Demo CTA -->
+      <div id="book-demo" class="pt-xl border-t border-divider flex flex-col gap-md">
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-headlines">See RANA on your call flow</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-body">
+          Walk through a live call in your language and review how summaries reach your team.
+        </p>
+        <a href="#demo-request" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover rounded px-lg py-md transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Book a demo</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-divider bg-canvas px-gutter-mobile py-lg flex flex-col gap-xs">
+    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata">RANA AI · Signal</span>
+    <span data-design-text-token="body-sm" class="font-body text-body-sm text-metadata">Voice agents for Indian businesses</span>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = drawer.hidden;
+          drawer.hidden = !isHidden;
+          menuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      var buttons = document.querySelectorAll('[data-mobile-scenario-btn]');
+      var panels = document.querySelectorAll('[data-mobile-scenario-panel]');
+      var tag = document.getElementById('mobile-scenario-tag');
+      var tags = {
+        inbound: 'Inbound · Clinic · Malayalam',
+        outbound: 'Outbound · Education'
+      };
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-mobile-scenario-btn');
+          buttons.forEach(function (b) {
+            var active = b.getAttribute('data-mobile-scenario-btn') === target;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active) {
+              b.className = 'px-sm py-xs rounded-sm font-label text-label-md bg-surface text-headlines border border-divider cursor-pointer';
+            } else {
+              b.className = 'px-sm py-xs rounded-sm font-label text-label-md text-metadata cursor-pointer';
+            }
+          });
+          panels.forEach(function (p) {
+            p.hidden = p.getAttribute('data-mobile-scenario-panel') !== target;
+          });
+          if (tag && tags[target]) {
+            tag.textContent = tags[target];
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Industries — RANA AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F7F8F6',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F0F1EF',
+        'headlines': '#0A0E13',
+        'on-surface': '#0A0E13',
+        'body': '#3C4550',
+        'on-surface-variant': '#3C4550',
+        'metadata': '#5B6573',
+        'outline': '#5B6573',
+        'divider': '#E3E6E3',
+        'outline-variant': '#E3E6E3',
+        'primary': '#0A6E66',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#00504A',
+        'primary-tint': '#E8F3F0',
+        'waveform-rana': '#12B5A4',
+        'waveform-caller': '#7A8490',
+        'outcome-accent': '#B54708',
+        'outcome-tint': '#FFEDE7',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'gutter-mobile': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        '4xl': '96px',
+        'container-max': '1280px',
+      },
+      fontFamily: {
+        'display': ['"Geist"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+        'malayalam': ['"Noto Sans Malayalam"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.7px', fontWeight: '500' }],
+        'malayalam-lg': ['20px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'malayalam-md': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Noto+Sans+Malayalam:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-headlines font-body antialiased min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Shared Navigation (Mobile 390px, Industries Active) -->
+  <header class="border-b border-divider bg-canvas">
+    <div class="px-gutter-mobile h-16 flex items-center justify-between gap-md">
+      <a href="../rana-homepage-mobile/RanaHomepageMobile.html" class="font-headline text-headline-sm text-headlines tracking-tight">
+        <span data-design-text-token="headline-sm">RANA AI</span>
+      </a>
+
+      <div class="flex items-center gap-md">
+        <a href="#sign-in" class="font-label text-label-md text-metadata hover:text-headlines">
+          <span data-design-text-token="label-md">Sign in</span>
+        </a>
+        <!-- COMPONENT: button-icon -->
+        <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-10 h-10 bg-surface text-headlines border border-divider rounded cursor-pointer">
+          <span class="material-symbols-outlined text-headlines" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav-drawer" hidden aria-label="Mobile" class="px-gutter-mobile py-md border-t border-divider bg-surface flex flex-col gap-md">
+      <a href="../rana-homepage-mobile/RanaHomepageMobile.html#how-it-works" class="font-label text-label-lg text-body hover:text-headlines">How it works</a>
+      <a href="#top" aria-current="page" class="font-label text-label-lg text-primary">Industries</a>
+      <a href="../rana-homepage-mobile/RanaHomepageMobile.html#pricing" class="font-label text-label-lg text-body hover:text-headlines">Pricing</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Page Intro -->
+    <section class="px-gutter-mobile pt-xl pb-lg border-b border-divider flex flex-col gap-md">
+      <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata uppercase tracking-wider">
+        INDUSTRIES
+      </p>
+      <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-headlines text-balance">
+        See what RANA can do for your industry.
+      </h1>
+      <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-body text-pretty">
+        Explore the calls your team can hand off, from patient enquiries to admissions follow-ups.
+      </p>
+    </section>
+
+    <!-- Single-Column Index with Selected Sample Immediately Below Its Row -->
+    <section class="px-gutter-mobile py-xl flex flex-col">
+
+      <!-- 01: Education & Coaching (Default Open) -->
+      <div class="flex flex-col border-b border-divider">
+        <button type="button" data-mobile-industry-btn="education" aria-expanded="true" class="w-full text-left py-md px-sm border-l-2 border-l-primary bg-surface flex items-start justify-between gap-sm cursor-pointer">
+          <div class="flex items-start gap-sm min-w-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums pt-xs shrink-0">01</span>
+            <div class="flex flex-col gap-xs min-w-0">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-headlines">Education &amp; Coaching</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-body">Counsellor callback requested</span>
+            </div>
+          </div>
+          <span data-mobile-industry-status="education" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary uppercase shrink-0 pt-xs">Showing</span>
+        </button>
+
+        <!-- Inline Sample Immediately Below Row 01 -->
+        <div data-mobile-industry-panel="education" class="bg-surface border-t border-divider p-md flex flex-col gap-lg">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata uppercase">
+            Illustrative scenario · Outbound admissions follow-up
+          </span>
+
+          <!-- Compact Waveform (No play/live controls) -->
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-xs">
+                <span class="inline-block w-2 h-2 rounded-full bg-waveform-rana" aria-hidden="true"></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary uppercase">RANA</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <span class="inline-block w-2 h-2 rounded-full bg-waveform-caller" aria-hidden="true"></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata uppercase">Parent</span>
+              </div>
+            </div>
+            <div class="w-full py-xs border-y border-divider bg-canvas rounded-sm px-sm">
+              <svg viewBox="0 0 310 40" class="w-full h-10 block" role="img" aria-label="Waveform showing RANA outbound call followed by parent response">
+                <rect x="2" y="14" width="3" height="12" rx="1.5" fill="#12B5A4"></rect>
+                <rect x="9" y="8" width="3" height="24" rx="1.5" fill="#12B5A4"></rect>
+                <rect x="16" y="4" width="3" height="32" rx="1.5" fill="#12B5A4"></rect>
+                <rect x="23" y="12" width="3" height="16" rx="1.5" fill="#12B5A4"></rect>
+                <rect x="30" y="6" width="3" height="28" rx="1.5" fill="#12B5A4"></rect>
+                <rect x="37" y="10" width="3" height="20" rx="1.5" fill="#12B5A4"></rect>
+                <rect x="44" y="14" width="3" height="12" rx="1.5" fill="#12B5A4"></rect>
+                <rect x="51" y="8" width="3" height="24" rx="1.5" fill="#12B5A4"></rect>
+                <rect x="58" y="4" width="3" height="32" rx="1.5" fill="#12B5A4"></rect>
+                <rect x="65" y="12" width="3" height="16" rx="1.5" fill="#12B5A4"></rect>
+                <rect x="72" y="16" width="3" height="8" rx="1.5" fill="#12B5A4"></rect>
+                <line x1="80" y1="20" x2="100" y2="20" stroke="#E3E6E3" stroke-width="1.5" stroke-dasharray="3 3"></line>
+                <rect x="106" y="14" width="3" height="12" rx="1.5" fill="#7A8490"></rect>
+                <rect x="113" y="8" width="3" height="24" rx="1.5" fill="#7A8490"></rect>
+                <rect x="120" y="4" width="3" height="32" rx="1.5" fill="#7A8490"></rect>
+                <rect x="127" y="10" width="3" height="20" rx="1.5" fill="#7A8490"></rect>
+                <rect x="134" y="6" width="3" height="28" rx="1.5" fill="#7A8490"></rect>
+                <rect x="141" y="12" width="3" height="16" rx="1.5" fill="#7A8490"></rect>
+                <rect x="148" y="8" width="3" height="24" rx="1.5" fill="#7A8490"></rect>
+                <rect x="155" y="14" width="3" height="12" rx="1.5" fill="#7A8490"></rect>
+                <rect x="162" y="10" width="3" height="20" rx="1.5" fill="#7A8490"></rect>
+                <rect x="169" y="16" width="3" height="8" rx="1.5" fill="#7A8490"></rect>
+                <line x1="178" y1="20" x2="308" y2="20" stroke="#12B5A4" stroke-width="1.5"></line>
+                <circle cx="306" cy="20" r="2.5" fill="#12B5A4"></circle>
+              </svg>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-md">
+            <div class="flex flex-col gap-xs pb-md border-b border-divider">
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary uppercase">RANA</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata tabular-nums">00:02</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-headlines">
+                “Hello, this is RANA following up on your entrance coaching enquiry. Is now a good time for a quick chat?”
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata uppercase">Parent</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata tabular-nums">00:08</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-headlines">
+                “Yes, we’d like to know the fee structure and weekend batch timings before deciding.”
+              </p>
+            </div>
+          </div>
+
+          <!-- Handoff Card -->
+          <div class="flex flex-col">
+            <div class="pl-lg">
+              <div class="w-px h-4 bg-waveform-rana" aria-hidden="true"></div>
+            </div>
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-divider rounded-md p-md">
+              <header class="mb-sm pb-sm border-b border-divider flex flex-wrap items-center justify-between gap-sm">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-headlines">Counsellor callback requested</h3>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outcome-accent uppercase">Handoff</span>
+              </header>
+              <dl class="flex flex-col gap-sm">
+                <div class="flex flex-col">
+                  <dt data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata">Enquiry</dt>
+                  <dd data-design-text-token="body-sm" class="font-body text-body-sm text-headlines">Fees &amp; weekend batch timings</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata">Next step</dt>
+                  <dd data-design-text-token="body-sm" class="font-body text-body-sm text-outcome-accent">Admissions team to call back</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+
+          <div class="flex flex-col gap-sm pt-sm border-t border-divider">
+            <a href="/industries/education" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-sm text-primary hover:text-primary-hover rounded py-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore education use cases</span>
+              <span class="material-symbols-outlined text-primary" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="#book-demo" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover rounded px-lg py-md">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Book a demo</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02: Clinics & Healthcare (Second Interactive Sample) -->
+      <div class="flex flex-col border-b border-divider">
+        <button type="button" data-mobile-industry-btn="healthcare" aria-expanded="false" class="w-full text-left py-md px-sm border-l-2 border-l-transparent flex items-start justify-between gap-sm cursor-pointer">
+          <div class="flex items-start gap-sm min-w-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata tabular-nums pt-xs shrink-0">02</span>
+            <div class="flex flex-col gap-xs min-w-0">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-headlines">Clinics &amp; Healthcare</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-body">Appointment request passed to clinic</span>
+            </div>
+          </div>
+          <span data-mobile-industry-status="healthcare" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata uppercase shrink-0 pt-xs">Preview</span>
+        </button>
+
+        <!-- Inline Sample Immediately Below Row 02 -->
+        <div data-mobile-industry-panel="healthcare" hidden class="bg-surface border-t border-divider p-md flex flex-col gap-lg">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata uppercase">
+            Illustrative scenario · Inbound clinic enquiry
+          </span>
+
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-xs">
+                <span class="inline-block w-2 h-2 rounded-full bg-waveform-caller" aria-hidden="true"></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata uppercase">Caller</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <span class="inline-block w-2 h-2 rounded-full bg-waveform-rana" aria-hidden="true"></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary uppercase">RANA</span>
+              </div>
+            </div>
+            <div class="w-full py-xs border-y border-divider bg-canvas rounded-sm px-sm">
+              <svg viewBox="0 0 310 40" class="w-full h-10 block" role="img" aria-label="Waveform showing caller appointment enquiry followed by RANA response">
+                <rect x="2" y="14" width="3" height="12" rx="1.5" fill="#7A8490"></rect>
+                <rect x="9" y="8" width="3" height="24" rx="1.5" fill="#7A8490"></rect>
+                <rect x="16" y="4" width="3" height="32" rx="1.5" fill="#7A8490"></rect>
+                <rect x="23" y="12" width="3" height="16" rx="1.5" fill="#7A8490"></rect>
+                <rect x="30" y="6" width="3" height="28" rx="1.5" fill="#7A8490"></rect>
+                <rect x="37" y="12" width="3" height="16" rx="1.5" fill="#7A8490"></rect>
+                <rect x="44" y="16" width="3" height="8" rx="1.5" fill="#7A8490"></rect>
+                <line x1="52" y1="20" x2="72" y2="20" stroke="#E3E6E3" stroke-width="1.5" stroke-dasharray="3 3"></line>
+                <rect x="78" y="14" width="3" height="12" rx="1.5" fill="#12B5A4"></rect>
+                <rect x="85" y="8" width="3" height="24" rx="1.5" fill="#12B5A4"></rect>
+                <rect x="92" y="4" width="3" height="32" rx="1.5" fill="#12B5A4"></rect>
+                <rect x="99" y="10" width="3" height="20" rx="1.5" fill="#12B5A4"></rect>
+                <rect x="106" y="6" width="3" height="28" rx="1.5" fill="#12B5A4"></rect>
+                <rect x="113" y="12" width="3" height="16" rx="1.5" fill="#12B5A4"></rect>
+                <rect x="120" y="8" width="3" height="24" rx="1.5" fill="#12B5A4"></rect>
+                <rect x="127" y="14" width="3" height="12" rx="1.5" fill="#12B5A4"></rect>
+                <line x1="136" y1="20" x2="308" y2="20" stroke="#12B5A4" stroke-width="1.5"></line>
+                <circle cx="306" cy="20" r="2.5" fill="#12B5A4"></circle>
+              </svg>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-md">
+            <div class="flex flex-col gap-xs pb-md border-b border-divider">
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata uppercase">Caller</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata tabular-nums">00:02</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-headlines">
+                “Can I get a consultation slot with the general physician tomorrow morning?”
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary uppercase">RANA</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata tabular-nums">00:07</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-headlines">
+                “I’ve noted your morning request. May I take your name so the clinic team can confirm availability?”
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col">
+            <div class="pl-lg">
+              <div class="w-px h-4 bg-waveform-rana" aria-hidden="true"></div>
+            </div>
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-divider rounded-md p-md">
+              <header class="mb-sm pb-sm border-b border-divider flex flex-wrap items-center justify-between gap-sm">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-headlines">Appointment request</h3>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outcome-accent uppercase">Handoff</span>
+              </header>
+              <dl class="flex flex-col gap-sm">
+                <div class="flex flex-col">
+                  <dt data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata">Need</dt>
+                  <dd data-design-text-token="body-sm" class="font-body text-body-sm text-headlines">Consultation tomorrow morning</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata">Next step</dt>
+                  <dd data-design-text-token="body-sm" class="font-body text-body-sm text-outcome-accent">Clinic team to confirm</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+
+          <div class="flex flex-col gap-sm pt-sm border-t border-divider">
+            <a href="/industries/healthcare" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-sm text-primary hover:text-primary-hover rounded py-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore healthcare use cases</span>
+              <span class="material-symbols-outlined text-primary" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="#book-demo" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover rounded px-lg py-md">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Book a demo</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03–09: Links to Industry Detail Pages -->
+      <a href="/industries/real-estate" class="py-md px-sm border-b border-divider flex items-start justify-between gap-sm">
+        <div class="flex items-start gap-sm min-w-0">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata tabular-nums pt-xs shrink-0">03</span>
+          <div class="flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-headlines">Real Estate</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-metadata">Site visit enquiry logged</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-metadata pt-xs shrink-0" aria-hidden="true">arrow_outward</span>
+      </a>
+
+      <a href="/industries/retail-ecommerce" class="py-md px-sm border-b border-divider flex items-start justify-between gap-sm">
+        <div class="flex items-start gap-sm min-w-0">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata tabular-nums pt-xs shrink-0">04</span>
+          <div class="flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-headlines">Retail &amp; E-commerce</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-metadata">Order status or return routed</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-metadata pt-xs shrink-0" aria-hidden="true">arrow_outward</span>
+      </a>
+
+      <a href="/industries/travel-hospitality" class="py-md px-sm border-b border-divider flex items-start justify-between gap-sm">
+        <div class="flex items-start gap-sm min-w-0">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata tabular-nums pt-xs shrink-0">05</span>
+          <div class="flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-headlines">Travel &amp; Hospitality</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-metadata">Booking enquiry sent to desk</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-metadata pt-xs shrink-0" aria-hidden="true">arrow_outward</span>
+      </a>
+
+      <a href="/industries/bfsi" class="py-md px-sm border-b border-divider flex items-start justify-between gap-sm">
+        <div class="flex items-start gap-sm min-w-0">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata tabular-nums pt-xs shrink-0">06</span>
+          <div class="flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-headlines">BFSI</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-metadata">Policy or loan query qualified</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-metadata pt-xs shrink-0" aria-hidden="true">arrow_outward</span>
+      </a>
+
+      <a href="/industries/automotive" class="py-md px-sm border-b border-divider flex items-start justify-between gap-sm">
+        <div class="flex items-start gap-sm min-w-0">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata tabular-nums pt-xs shrink-0">07</span>
+          <div class="flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-headlines">Automotive</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-metadata">Test drive or service slot requested</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-metadata pt-xs shrink-0" aria-hidden="true">arrow_outward</span>
+      </a>
+
+      <a href="/industries/hr-recruitment" class="py-md px-sm border-b border-divider flex items-start justify-between gap-sm">
+        <div class="flex items-start gap-sm min-w-0">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata tabular-nums pt-xs shrink-0">08</span>
+          <div class="flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-headlines">HR &amp; Recruitment</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-metadata">Candidate screening summary sent</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-metadata pt-xs shrink-0" aria-hidden="true">arrow_outward</span>
+      </a>
+
+      <a href="/industries/it-technology" class="py-md px-sm border-b border-divider flex items-start justify-between gap-sm">
+        <div class="flex items-start gap-sm min-w-0">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata tabular-nums pt-xs shrink-0">09</span>
+          <div class="flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-headlines">IT &amp; Technology</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-metadata">Support or sales lead triaged</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-metadata pt-xs shrink-0" aria-hidden="true">arrow_outward</span>
+      </a>
+    </section>
+
+    <!-- Closing CTA -->
+    <section id="book-demo" class="border-t border-divider bg-surface px-gutter-mobile py-2xl flex flex-col gap-md">
+      <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-headlines">Don’t see your industry?</h2>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-body text-balance">
+        Tell us about your call volume and language needs, and we’ll walk through a tailored sample call.
+      </p>
+      <a href="#demo-request" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover rounded px-lg py-md">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Book a demo</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="border-t border-divider bg-canvas px-gutter-mobile py-lg flex flex-col gap-xs">
+    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-metadata">RANA AI · Signal</span>
+    <span data-design-text-token="body-sm" class="font-body text-body-sm text-metadata">Voice agents for Indian businesses</span>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = drawer.hidden;
+          drawer.hidden = !isHidden;
+          menuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      var btns = document.querySelectorAll('[data-mobile-industry-btn]');
+      var panels = document.querySelectorAll('[data-mobile-industry-panel]');
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-mobile-industry-btn');
+          btns.forEach(function (b) {
+            var key = b.getAttribute('data-mobile-industry-btn');
+            var active = key === target;
+            b.setAttribute('aria-expanded', active ? 'true' : 'false');
+            var status = b.querySelector('[data-mobile-industry-status]');
+            var num = b.querySelector('span.font-mono');
+            if (active) {
+              b.className = 'w-full text-left py-md px-sm border-l-2 border-l-primary bg-surface flex items-start justify-between gap-sm cursor-pointer';
+              if (status) {
+                status.textContent = 'Showing';
+                status.className = 'font-mono text-mono-sm text-primary uppercase shrink-0 pt-xs';
+              }
+              if (num) {
+                num.className = 'font-mono text-mono-sm text-primary tabular-nums pt-xs shrink-0';
+              }
+            } else {
+              b.className = 'w-full text-left py-md px-sm border-l-2 border-l-transparent flex items-start justify-between gap-sm cursor-pointer';
+              if (status) {
+                status.textContent = 'Preview';
+                status.className = 'font-mono text-mono-sm text-metadata uppercase shrink-0 pt-xs';
+              }
+              if (num) {
+                num.className = 'font-mono text-mono-sm text-metadata tabular-nums pt-xs shrink-0';
+              }
+            }
+          });
+          panels.forEach(function (p) {
+            p.hidden = p.getAttribute('data-mobile-industry-panel') !== target;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

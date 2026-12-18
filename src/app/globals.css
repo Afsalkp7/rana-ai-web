@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+/* Signal design tokens — source: design/signal_rana_ai_design_system.md */
+@theme {
+  --color-canvas: #f7f8f6;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f0f1ef;
+  --color-headlines: #0a0e13;
+  --color-body: #3c4550;
+  --color-metadata: #5b6573;
+  --color-divider: #e3e6e3;
+  --color-primary: #0a6e66;
+  --color-on-primary: #ffffff;
+  --color-primary-hover: #00504a;
+  --color-primary-tint: #e8f3f0;
+  --color-waveform-rana: #12b5a4;
+  --color-waveform-caller: #7a8490;
+  --color-outcome-accent: #b54708;
+
+  --radius-sm: 4px;
+  --radius-control: 6px;
+  --radius-md: 8px;
+
+  /* These names shadow Tailwind's t-shirt sizes, so `max-w-xl` would mean 32px.
+     Use explicit values such as `max-w-[36rem]` for text measures. */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-gutter-mobile: 20px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --spacing-4xl: 96px;
+  --spacing-container-max: 1280px;
+
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 62px;
+  --text-display-lg--letter-spacing: -1.4px;
+  --text-display-lg--font-weight: 600;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.6px;
+  --text-display-lg-mobile--font-weight: 600;
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 42px;
+  --text-headline-lg--letter-spacing: -0.7px;
+  --text-headline-lg--font-weight: 600;
+  --text-headline-lg-mobile: 26px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: -0.4px;
+  --text-headline-lg-mobile--font-weight: 600;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--letter-spacing: -0.3px;
+  --text-headline-md--font-weight: 600;
+  --text-headline-sm: 18px;
+  --text-headline-sm--line-height: 24px;
+  --text-headline-sm--letter-spacing: -0.2px;
+  --text-headline-sm--font-weight: 600;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 25px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-label-lg: 15px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 500;
+  --text-label-md: 13px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--font-weight: 500;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0.5px;
+  --text-mono-sm--font-weight: 500;
+  --text-malayalam-lg: 20px;
+  --text-malayalam-lg--line-height: 32px;
+  --text-malayalam-lg--font-weight: 500;
+  --text-malayalam-md: 17px;
+  --text-malayalam-md--line-height: 28px;
+  --text-malayalam-md--font-weight: 500;
+
+  --transition-duration-state-change: 120ms;
+  --transition-duration-panel-switch: 200ms;
+  --ease-panel-switch: cubic-bezier(0.2, 0, 0, 1);
+  --default-transition-duration: 120ms;
+  --default-transition-timing-function: ease-out;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --font-malayalam: var(--font-noto-malayalam), sans-serif;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/*
+ * Call preview: one sequence, replayed by use-play-in-view.ts while on screen.
+ * Each element sets its own animation-delay inline (see call-scenario.tsx).
+ * Panels toggle `hidden`, so showing one restarts its animations natively.
+ */
+@layer components {
+  .call-bar,
+  .call-word,
+  .call-reveal,
+  .call-connector {
+    animation: call-reveal 320ms var(--ease-panel-switch) both;
+  }
+
+  /* Bars draw in as the words are spoken, then keep pulsing. */
+  .call-bar {
+    animation:
+      call-bar 320ms var(--ease-panel-switch) both,
+      call-pulse 1.1s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .call-word {
+    animation-name: call-word;
+    animation-duration: 220ms;
+  }
+
+  .call-connector {
+    animation-name: call-connector;
+    transform-origin: top;
+  }
+
+  /* Wait until on screen; freeze calls that are switched out. */
+  :is([data-play="waiting"], [inert])
+    :is(.call-bar, .call-word, .call-reveal, .call-connector) {
+    animation-play-state: paused;
+  }
+
+  /* Show the finished call when motion is unwanted or can't be started. */
+  @media (prefers-reduced-motion: reduce) {
+    .call-bar,
+    .call-word,
+    .call-reveal,
+    .call-connector {
+      animation: none;
+    }
+  }
+
+  @media (scripting: none) {
+    .call-bar,
+    .call-word,
+    .call-reveal,
+    .call-connector {
+      animation: none;
+    }
+  }
+}
+
+@keyframes call-bar {
+  from {
+    opacity: 0;
+    transform: scaleY(0.1);
+  }
+}
+
+/* Uses `scale`, so it adds to the `transform` that draws the bar in. */
+@keyframes call-pulse {
+  50% {
+    scale: 1 0.45;
+  }
+}
+
+@keyframes call-word {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes call-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes call-connector {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/*
+ * Homepage sections: slow ambient loops. "How it works" sequences itself in
+ * call-story.tsx and only borrows the pulsing bars from here.
+ */
+@layer components {
+  .loop-trace {
+    animation: loop-trace 5.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .loop-bar {
+    animation: loop-bar 1.1s ease-in-out infinite;
+  }
+
+  .loop-arrow {
+    display: inline-block;
+    animation: loop-arrow 2s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [class*="loop-"] {
+      animation: none;
+    }
+  }
+}
+
+@keyframes loop-trace {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(400%);
+  }
+}
+
+@keyframes loop-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: none;
+  }
+}
+
+@keyframes loop-arrow {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s !important;
+  }
+}
