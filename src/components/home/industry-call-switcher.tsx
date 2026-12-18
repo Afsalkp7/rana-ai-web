@@ -1,8 +1,7 @@
 "use client";
 
-import { Fragment, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ScenarioTabs } from "@/components/call-preview/scenario-tabs";
-import { usePlayInView } from "@/components/call-preview/use-play-in-view";
 
 /**
  * Crossfades between example calls. All panels share one grid cell, so the
@@ -14,14 +13,6 @@ export function IndustryCallSwitcher({
   calls: { id: string; tab: string; panel: ReactNode }[];
 }) {
   const [activeId, setActiveId] = useState(calls[0].id);
-  const [runs, setRuns] = useState<Record<string, number>>({});
-  const { ref, "data-play": play } = usePlayInView<HTMLDivElement>();
-
-  function select(id: string) {
-    if (id === activeId) return;
-    setActiveId(id);
-    setRuns({ ...runs, [id]: (runs[id] ?? 0) + 1 });
-  }
 
   return (
     <div className="flex flex-col gap-md">
@@ -29,14 +20,10 @@ export function IndustryCallSwitcher({
         label="Example calls by industry"
         items={calls}
         activeId={activeId}
-        onSelect={select}
+        onSelect={setActiveId}
         className="md:grid-cols-6"
       />
-      <div
-        ref={ref}
-        data-play={play}
-        className="grid rounded-md border border-divider bg-surface"
-      >
+      <div className="grid rounded-md border border-divider bg-surface">
         {calls.map(({ id, panel }) => {
           const isActive = id === activeId;
           return (
@@ -51,8 +38,7 @@ export function IndustryCallSwitcher({
                 isActive ? "" : "opacity-0"
               }`}
             >
-              {/* A new key remounts the call, so it starts from the top. */}
-              <Fragment key={runs[id] ?? 0}>{panel}</Fragment>
+              {panel}
             </div>
           );
         })}

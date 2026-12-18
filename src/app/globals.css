@@ -137,8 +137,7 @@
     transform-origin: top;
   }
 
-  /* Wait until on screen; freeze calls that are switched out. */
-  :is([data-play="waiting"], [inert])
+  [data-play="waiting"]
     :is(.call-bar, .call-word, .call-reveal, .call-connector) {
     animation-play-state: paused;
   }
@@ -207,6 +206,11 @@
 
   .loop-bar {
     animation: loop-bar 1.1s ease-in-out infinite;
+  }
+
+  /* Faded-out panels needn't keep animating. */
+  [inert] .loop-bar {
+    animation-play-state: paused;
   }
 
   .loop-arrow {

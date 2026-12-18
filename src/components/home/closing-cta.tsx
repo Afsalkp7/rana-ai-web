@@ -1,73 +1,105 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Container } from "@/components/ui/container";
-import { DriftArrow } from "@/components/ui/links";
-import { SignalBars } from "@/components/ui/signal-bars";
 import { contact, externalLinks } from "@/content/site";
+import { StaticWaveform } from "./static-waveform";
 
-const contactOptions = [
+const contactRows = [
   { label: "Call sales", link: contact.phone, note: contact.hours },
   {
     label: "WhatsApp",
     link: contact.whatsapp,
     note: "Quick replies in working hours",
   },
-  {
-    label: "Email",
-    link: contact.email,
-    note: "Reply within 1 working day",
-  },
+  { label: "Email", link: contact.email, note: "Reply within 1 working day" },
 ];
 
-/** The only dark section on the page. */
+const focusRing =
+  "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white";
+
+/** Opens the dark block that the footer completes. */
 export function ClosingCta() {
   return (
-    <section id="book-demo" className="bg-headlines text-on-primary">
-      <Container className="py-3xl lg:py-4xl">
-        <div className="flex flex-col gap-xl md:flex-row md:items-center md:justify-between md:gap-2xl">
-          <div className="flex max-w-[36rem] flex-col items-start gap-md">
-            <SignalBars heights={[12, 20, 24, 16, 8]} />
-            <h2 className="text-display-lg-mobile text-balance lg:text-display-lg">
-              Got a call you’re missing?
-            </h2>
-            <p className="text-body-md text-divider lg:text-body-lg">
-              See how RANA answers enquiries in your language and hands off clear
-              next steps to your team.
-            </p>
-          </div>
+    <section
+      id="book-demo"
+      aria-labelledby="closing-heading"
+      className="relative overflow-hidden bg-[#0A0E13] text-white"
+    >
+      <StaticWaveform className="absolute inset-x-0 top-0 text-[#12B5A4] opacity-30" />
 
-          <div className="flex shrink-0 flex-col items-start gap-md md:items-end">
-            <Link
+      <Container className="relative pt-[120px] pb-2xl lg:pt-[160px] lg:pb-3xl">
+        <div className="flex max-w-[48rem] flex-col gap-lg">
+          <h2
+            id="closing-heading"
+            className="text-[36px] leading-[42px] font-semibold tracking-[-0.8px] text-balance lg:text-[64px] lg:leading-[70px] lg:tracking-[-1.6px]"
+          >
+            Got a call you’re missing?
+          </h2>
+          <p className="max-w-[36rem] text-body-md text-[#A9B2BC] lg:text-body-lg">
+            See how RANA answers enquiries in your language and hands off clear
+            next steps to your team.
+          </p>
+
+          <div className="flex flex-col gap-md pt-sm sm:flex-row">
+            <CtaLink
               href={externalLinks.bookDemo}
-              className="inline-flex items-center justify-center rounded-control bg-waveform-rana px-xl py-md text-label-lg text-headlines transition-colors hover:bg-surface focus-visible:outline-waveform-rana"
+              className="border-[#12B5A4] bg-[#12B5A4] text-[#0A0E13] hover:border-[#3CCBBC] hover:bg-[#3CCBBC]"
             >
               Book a demo
-            </Link>
-            <Link
+            </CtaLink>
+            <CtaLink
               href={externalLinks.startTrial}
-              className="inline-flex items-center gap-xs text-label-md transition-colors hover:text-waveform-rana focus-visible:outline-waveform-rana"
+              className="border-white text-white hover:border-[#3CCBBC] hover:text-[#3CCBBC]"
             >
-              Or start the ₹2,500 trial <DriftArrow />
-            </Link>
+              Start the ₹2,500 trial
+            </CtaLink>
           </div>
+          <p className="text-body-sm text-[#A9B2BC]">
+            Demo = a walkthrough with our team. Trial = your real calls.
+          </p>
         </div>
 
-        <dl className="mt-2xl grid gap-lg border-t border-white/15 pt-xl sm:grid-cols-3">
-          {contactOptions.map(({ label, link, note }) => (
-            <div key={label}>
-              <dt className="font-mono text-mono-sm text-divider">{label}</dt>
-              <dd className="mt-xs">
-                <a
-                  href={link.href}
-                  className="text-headline-sm transition-colors hover:text-waveform-rana focus-visible:outline-waveform-rana"
-                >
-                  {link.label}
-                </a>
-                <p className="mt-xs text-body-sm text-divider">{note}</p>
-              </dd>
-            </div>
+        <ul className="mt-2xl grid border-t border-[#1E252E] pt-md font-mono text-mono-sm md:grid-cols-3 md:gap-lg lg:mt-3xl">
+          {contactRows.map(({ label, link, note }) => (
+            <li key={label}>
+              <a
+                href={link.href}
+                className={`flex min-h-11 flex-col justify-center gap-xs rounded-sm py-sm transition-colors hover:text-[#3CCBBC] ${focusRing}`}
+              >
+                <span>
+                  <span className="text-[#A9B2BC]">{label}</span> {link.label}
+                </span>
+                <span className="text-[#A9B2BC]">{note}</span>
+              </a>
+            </li>
           ))}
-        </dl>
+        </ul>
       </Container>
     </section>
+  );
+}
+
+function CtaLink({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className: string;
+  children: ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      className={`group inline-flex min-h-13 items-center justify-center gap-sm rounded-control border px-lg text-label-lg transition-colors ${focusRing} ${className}`}
+    >
+      {children}
+      <span
+        aria-hidden="true"
+        className="transition-transform group-hover:translate-x-0.5"
+      >
+        →
+      </span>
+    </Link>
   );
 }

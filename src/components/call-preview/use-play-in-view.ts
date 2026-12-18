@@ -75,10 +75,7 @@ function repeatCall(element: HTMLElement) {
   return () => clearTimeout(timer);
 }
 
-/**
- * The animations that tell the visible call's story. The endless pulse and any
- * switched-out (inert) calls are left alone.
- */
+/** The animations that tell the call's story; the endless pulse is left alone. */
 function callAnimations(element: HTMLElement) {
   return element
     .getAnimations({ subtree: true })
@@ -86,9 +83,7 @@ function callAnimations(element: HTMLElement) {
       (animation): animation is CSSAnimation =>
         animation instanceof CSSAnimation &&
         animation.animationName.startsWith("call-") &&
-        animation.animationName !== "call-pulse" &&
-        animation.effect instanceof KeyframeEffect &&
-        !animation.effect.target?.closest("[inert]"),
+        animation.animationName !== "call-pulse",
     );
 }
 
