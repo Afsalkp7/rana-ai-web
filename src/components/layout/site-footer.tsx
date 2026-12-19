@@ -3,8 +3,9 @@ import { Container } from "@/components/ui/container";
 import { address, footerColumns, socialLinks } from "@/content/footer";
 import { contact } from "@/content/site";
 
+// `before` enlarges the tap area to fill the gap between rows.
 const linkStyle =
-  "rounded-sm text-body-sm text-[#A9B2BC] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white";
+  "relative inline-block rounded-sm before:absolute before:inset-x-0 before:-inset-y-xs text-body-sm text-[#A9B2BC] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white";
 
 export function SiteFooter() {
   return (

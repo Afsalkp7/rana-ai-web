@@ -21,7 +21,7 @@ export function IndustryCallSwitcher({
         items={calls}
         activeId={activeId}
         onSelect={setActiveId}
-        className="md:grid-cols-6"
+        className="max-md:auto-rows-[44px] md:grid-cols-6"
       />
       <div className="grid rounded-md border border-divider bg-surface">
         {calls.map(({ id, panel }) => {

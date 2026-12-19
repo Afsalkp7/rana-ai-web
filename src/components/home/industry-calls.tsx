@@ -11,7 +11,7 @@ export function IndustryCalls() {
       <Container>
         <div className="flex flex-col gap-xl border-b border-divider py-2xl lg:pt-4xl lg:pb-3xl">
           <SectionHeading eyebrow="Industries">
-            Hear it in your industry
+            See a sample call for your industry
           </SectionHeading>
 
           <IndustryCallSwitcher

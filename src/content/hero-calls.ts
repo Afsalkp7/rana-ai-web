@@ -190,7 +190,7 @@ export function getHeroScenarios(language: LanguageCode): HeroScenario[] {
             { label: "Need", value: "B.Tech admissions callback" },
             {
               label: "Next step",
-              value: "Counsellor to call after 4 PM",
+              value: "Counsellor to call tomorrow after 4 PM",
               isNextStep: true,
             },
             { label: "Sent to", value: "Admissions team" },

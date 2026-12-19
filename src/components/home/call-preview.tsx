@@ -69,7 +69,7 @@ export function CallPreview() {
             items={scenarios}
             activeId={active.id}
             onSelect={setActiveId}
-            className="@min-[35rem]:inline-flex"
+            className="max-md:[&>button]:relative max-md:[&>button]:before:absolute max-md:[&>button]:before:inset-x-0 max-md:[&>button]:before:-inset-y-sm @min-[35rem]:inline-flex"
           />
         </div>
 

@@ -30,11 +30,11 @@ export function ArrowLink({
   );
 }
 
-/** Text link whose trailing arrow drifts gently. */
+/** Text link whose trailing arrow drifts gently. `before` enlarges its tap area. */
 export function DriftLink({ className = "", children, ...props }: LinkProps) {
   return (
     <Link
-      className={`inline-flex items-center gap-xs rounded-control text-label-lg text-primary transition-colors hover:text-primary-hover ${className}`}
+      className={`relative inline-flex items-center gap-xs rounded-control before:absolute before:inset-x-0 before:-inset-y-sm text-label-lg text-primary transition-colors hover:text-primary-hover ${className}`}
       {...props}
     >
       {children}
