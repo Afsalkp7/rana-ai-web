@@ -1,5 +1,24 @@
 @import "tailwindcss";
 
+/* Dark when chosen with the header toggle, or when the device asks for it and
+   no choice was made. */
+@custom-variant dark {
+  &:is([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:not([data-theme="light"], [data-theme="light"] *) {
+      @slot;
+    }
+  }
+}
+
+@custom-variant scripting-none {
+  @media (scripting: none) {
+    @slot;
+  }
+}
+
 /* Signal design tokens — source: design/signal_rana_ai_design_system.md */
 @theme {
   --color-canvas: #f7f8f6;
@@ -95,6 +114,29 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+
+    @variant dark {
+      color-scheme: dark;
+
+      --color-canvas: #0a0e13;
+      --color-surface: #121820;
+      --color-surface-subtle: #1b232c;
+      --color-headlines: #f1f4f3;
+      --color-body: #c2cad2;
+      --color-metadata: #97a2ae;
+      --color-divider: #27313b;
+      --color-primary: #3ccbbc;
+      --color-on-primary: #04211e;
+      --color-primary-hover: #74ded3;
+      --color-primary-tint: #12302e;
+      --color-waveform-rana: #1fbfae;
+      --color-waveform-caller: #8792a0;
+      --color-outcome-accent: #f59e5f;
+    }
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;

@@ -147,15 +147,23 @@ export const startSteps = [
   },
 ];
 
-export const trialContents = [
-  "Your own AI employee",
-  "Real calls, not a demo",
-  "Your customers’ language",
-  "Every call recorded and scored",
-  "Lead alerts",
-];
-
 export const faqs = [
+  // The first three answers are the live site's own wording.
+  {
+    question: "Can I keep my existing number?",
+    answer:
+      "Yes — you can forward your existing number to RANA, or we set up a new Indian number for you. For promotional outbound lists we help you with DLT registration so you stay compliant.",
+  },
+  {
+    question: "What happens when I book a demo?",
+    answer:
+      "You fill a short form and someone from our team calls you within one working day. On that 20-minute call we learn how your calls work today, then show you an AI employee answering and calling for a business like yours, in your customers’ language. No slides and no obligation.",
+  },
+  {
+    question: "What happens when my minutes run out?",
+    answer:
+      "Plan minutes are used first. After that, calls continue from a prepaid balance you top up by UPI, card or netbanking — or turn on auto-recharge so campaigns never stop.",
+  },
   {
     question: "Which Indian languages does RANA support?",
     answer:
@@ -167,11 +175,6 @@ export const faqs = [
       "As soon as a call ends, RANA sends a structured summary with the caller’s need, next step, and owner to WhatsApp, email, Slack, or your CRM.",
   },
   {
-    question: "Can we use our own business phone number?",
-    answer:
-      "Yes. Calls arrive on a business number you own, and you can adjust scripts and routing rules at any time.",
-  },
-  {
     question: "How does the ₹2,500 one-time trial work?",
     answer:
       "You test RANA on your own real calls with no auto-renewal, so your team can verify call quality and handoffs before moving to per-minute billing.",
@@ -181,7 +184,7 @@ export const faqs = [
     answer:
       "No. RANA answers missed calls and follows up with leads so your staff spend their time on high-priority callbacks and confirmations.",
   },
-  // The next three answers are the live site's own wording.
+  // So are the last three.
   {
     question: "Will callers know they’re talking to an AI?",
     answer:

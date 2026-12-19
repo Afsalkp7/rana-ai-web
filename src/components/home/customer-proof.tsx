@@ -9,7 +9,7 @@ export function CustomerProof() {
   return (
     <section id="customers" aria-labelledby="customers-heading">
       <Container>
-        <div className="grid gap-xl border-y border-divider py-2xl lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-2xl lg:py-4xl">
+        <div className="grid gap-lg border-y border-divider py-2xl lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-xl lg:py-3xl">
           <div className="lg:col-span-5">
             <p className="font-mono text-mono-sm uppercase tracking-wider text-metadata">
               Customers
@@ -28,7 +28,7 @@ export function CustomerProof() {
             {customers.map(({ name, industry, logo }) => (
               <li
                 key={name}
-                className="flex items-center gap-md border-b border-divider py-md"
+                className="flex items-center gap-md border-b border-divider py-sm"
               >
                 {logo && (
                   <Image
@@ -58,7 +58,7 @@ function CustomerResult() {
   const { days, calls, orders } = anFarmsResult;
 
   return (
-    <article className="flex min-w-0 flex-col gap-xl rounded-md border border-divider bg-surface p-lg sm:p-xl lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
+    <article className="flex min-w-0 flex-col gap-md rounded-md border border-divider bg-surface p-md sm:p-lg lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
       <h3 className="font-mono text-mono-sm uppercase text-metadata">
         Customer result · AN Farms · {days} days
       </h3>
@@ -76,7 +76,7 @@ function CustomerResult() {
         {orders.map(({ value, label }) => (
           <div
             key={label}
-            className="flex flex-col-reverse py-md min-[360px]:not-first:pl-lg"
+            className="flex flex-col-reverse py-sm min-[360px]:not-first:pl-lg"
           >
             <dt className="text-body-md text-body">{label}</dt>
             <dd className="text-headline-lg tabular-nums">{value}</dd>

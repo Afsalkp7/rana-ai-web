@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { externalLinks, primaryNav } from "@/content/site";
+import { HeaderCta } from "./header-cta";
 import { MobileMenu } from "./mobile-menu";
 import { NavLink } from "./nav-link";
+import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
   return (
@@ -14,7 +16,7 @@ export function SiteHeader() {
           </Link>
         </div>
 
-        <nav aria-label="Primary" className="hidden items-center gap-2xl md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-lg md:flex lg:gap-2xl">
           {primaryNav.map((item) => (
             <NavLink key={item.href} {...item} />
           ))}
@@ -22,10 +24,13 @@ export function SiteHeader() {
 
         <a
           href={externalLinks.signIn}
-          className="text-label-md text-metadata transition-colors hover:text-headlines md:ml-2xl md:border-l md:border-divider md:pl-lg"
+          className="hidden text-label-md text-metadata transition-colors hover:text-headlines md:ml-lg md:inline md:border-l md:border-divider md:pl-lg lg:ml-2xl"
         >
           Sign in
         </a>
+
+        <HeaderCta className="md:ml-lg" />
+        <ThemeToggle className="ml-sm" />
 
         <MobileMenu />
       </Container>

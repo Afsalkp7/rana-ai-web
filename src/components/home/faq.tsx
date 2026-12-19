@@ -8,10 +8,10 @@ import { externalLinks } from "@/content/site";
 export function Faq() {
   return (
     <section id="faq">
-      <Container className="grid items-start gap-xl py-2xl lg:grid-cols-12 lg:gap-2xl lg:py-4xl">
+      <Container className="grid items-start gap-lg py-2xl lg:grid-cols-12 lg:gap-xl lg:py-3xl">
         <div className="min-w-0 lg:col-span-4">
           <SectionHeading eyebrow="FAQ">Questions, answered</SectionHeading>
-          <DriftLink href={externalLinks.faq} className="mt-md lg:mt-lg">
+          <DriftLink href={externalLinks.faq} className="mt-sm lg:mt-md">
             All questions
           </DriftLink>
         </div>
@@ -21,7 +21,7 @@ export function Faq() {
             <details
               key={question}
               open={index === 0}
-              className="group border-b border-divider py-md lg:py-lg"
+              className="group border-b border-divider py-md"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-md text-headline-sm transition-colors hover:text-primary">
                 {question}
@@ -30,7 +30,7 @@ export function Faq() {
                   className="text-metadata transition-transform duration-panel-switch group-open:rotate-45"
                 />
               </summary>
-              <p className="pt-sm text-body-sm text-body lg:pt-md lg:pr-xl lg:text-body-md">
+              <p className="pt-sm text-body-sm text-body lg:pr-xl lg:text-body-md">
                 {answer}
               </p>
             </details>

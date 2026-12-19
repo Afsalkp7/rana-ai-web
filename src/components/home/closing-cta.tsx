@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/container";
 import { contact, externalLinks } from "@/content/site";
-import { StaticWaveform } from "./static-waveform";
 
 const contactRows = [
   { label: "Call sales", link: contact.phone, note: contact.hours },
@@ -23,12 +22,10 @@ export function ClosingCta() {
     <section
       id="book-demo"
       aria-labelledby="closing-heading"
-      className="relative overflow-hidden bg-[#0A0E13] text-white"
+      className="border-t border-[#1E252E] bg-[#0A0E13] text-white"
     >
-      <StaticWaveform className="absolute inset-x-0 top-0 text-[#12B5A4] opacity-30" />
-
-      <Container className="relative pt-[120px] pb-2xl lg:pt-[160px] lg:pb-3xl">
-        <div className="flex max-w-[48rem] flex-col gap-lg">
+      <Container className="py-2xl lg:pt-3xl lg:pb-2xl">
+        <div className="flex max-w-[48rem] flex-col gap-md">
           <h2
             id="closing-heading"
             className="text-[36px] leading-[42px] font-semibold tracking-[-0.8px] text-balance lg:text-[64px] lg:leading-[70px] lg:tracking-[-1.6px]"
@@ -51,7 +48,7 @@ export function ClosingCta() {
               href={externalLinks.startTrial}
               className="border-white text-white hover:border-[#3CCBBC] hover:text-[#3CCBBC]"
             >
-              Start the ₹2,500 trial
+              See trial details
             </CtaLink>
           </div>
           <p className="text-body-sm text-[#A9B2BC]">
@@ -59,7 +56,7 @@ export function ClosingCta() {
           </p>
         </div>
 
-        <ul className="mt-2xl grid border-t border-[#1E252E] pt-md font-mono text-mono-sm md:grid-cols-3 md:gap-lg lg:mt-3xl">
+        <ul className="mt-xl grid border-t border-[#1E252E] pt-md font-mono text-mono-sm md:grid-cols-3 md:gap-lg">
           {contactRows.map(({ label, link, note }) => (
             <li key={label}>
               <a

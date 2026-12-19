@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { Icon } from "@/components/ui/icon";
-import { primaryNav } from "@/content/site";
+import { externalLinks, primaryNav } from "@/content/site";
+import { HeaderCta } from "./header-cta";
 
 /** Renders the toggle and, on its own row of the wrapping header, the drawer. */
 export function MobileMenu() {
@@ -29,7 +30,7 @@ export function MobileMenu() {
         aria-label="Navigation menu"
         onClick={() => setIsOpen((open) => !open)}
         onKeyDown={closeOnEscape}
-        className="ml-md inline-flex size-10 cursor-pointer items-center justify-center rounded-control border border-divider bg-surface md:hidden"
+        className="ml-sm inline-flex size-10 cursor-pointer items-center justify-center rounded-control border border-divider bg-surface md:hidden"
       >
         <Icon name={isOpen ? "close" : "menu"} />
       </button>
@@ -52,6 +53,13 @@ export function MobileMenu() {
             {label}
           </Link>
         ))}
+        <Link
+          href={externalLinks.signIn}
+          className="block py-sm text-label-lg text-body hover:text-headlines"
+        >
+          Sign in
+        </Link>
+        <HeaderCta className="my-sm w-full" />
       </nav>
     </>
   );
